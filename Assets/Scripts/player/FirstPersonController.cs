@@ -95,10 +95,12 @@ public class FirstPersonController : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             ReleaseCursor();
+            menuController.OpenPause();
         }
         else if (Cursor.lockState != CursorLockMode.Locked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             CaptureCursor();
+            menuController.ClosePause();
         }
     }
 

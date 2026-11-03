@@ -10,6 +10,7 @@ public class MenuController : MonoBehaviour
     [SerializeField] private GameObject credits;
     [SerializeField] private GameObject gameOver;
     [SerializeField] private GameObject leaderBoard;
+    [SerializeField] private GameObject pause;
     
     [SerializeField] private HudController hudController;
     [SerializeField] private GameObject highScoreField;
@@ -24,6 +25,7 @@ public class MenuController : MonoBehaviour
         credits.SetActive(false);
         gameOver.SetActive(false);
         leaderBoard.SetActive(false);
+        pause.SetActive(false);
     }
 
     public void EnterGame()
@@ -71,6 +73,23 @@ public class MenuController : MonoBehaviour
         HideAll();
         leaderBoardText.text = GameMaster.Instance.GetScoresString();
         leaderBoard.SetActive(true);
+    }
+
+    public void OpenPause()
+    {
+        HideAll();
+        pause.SetActive(true);
+    }
+
+    public void ClosePause()
+    {
+        HideAll();
+        pause.SetActive(false);
+    }
+
+    public void QuitGame()
+    {
+        EnterMainMenu();
     }
 
 }

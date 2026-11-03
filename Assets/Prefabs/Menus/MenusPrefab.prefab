@@ -131,6 +131,8 @@ MonoBehaviour:
   hudController: {fileID: 0}
   highScoreField: {fileID: 928288526108435698}
   leaderBoardText: {fileID: 3946868124222952133}
+  resumeButton: {fileID: 8236741859315410263}
+  resumeDelayAfterLockLoss: 1
 --- !u!1001 &282037754269111327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -679,34 +681,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8281431650806696078, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8281431650806696078, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8281431650806696078, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 5429933720787372703}
-    - target: {fileID: 8281431650806696078, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8281431650806696078, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ClosePause
-      objectReference: {fileID: 0}
-    - target: {fileID: 8281431650806696078, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MenuController, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 8281431650806696078, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 8917730882663555803, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -738,7 +712,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 732925217783105850, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7434994785362308697}
   m_SourcePrefab: {fileID: 100100000, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
 --- !u!1 &2329448504651085965 stripped
 GameObject:
@@ -966,38 +943,13 @@ PrefabInstance:
       propertyPath: m_PresetInfoIsWorld
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 9198222623714555747, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9198222623714555747, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9198222623714555747, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 5429933720787372703}
-    - target: {fileID: 9198222623714555747, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9198222623714555747, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: EnterGame
-      objectReference: {fileID: 0}
-    - target: {fileID: 9198222623714555747, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MenuController, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 9198222623714555747, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 531696414415550167, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5707687281677617640}
   m_SourcePrefab: {fileID: 100100000, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
 --- !u!224 &2626353808280574837 stripped
 RectTransform:
@@ -1153,3 +1105,78 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5020285921313720285, guid: 01e434a8a226741c483f3260c891f3b3, type: 3}
   m_PrefabInstance: {fileID: 8974185713556463444}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4917938568190745272 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 732925217783105850, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
+  m_PrefabInstance: {fileID: 4224201447320869267}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7434994785362308697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4917938568190745272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97c96211df6448c183ab68505ca77536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointerDownAction
+  onPointerDown:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5429933720787372703}
+        m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
+        m_MethodName: ClosePause
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!1 &5745655034128684207 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 531696414415550167, guid: 71affc95096b54193b214f83a6a67dac, type: 3}
+  m_PrefabInstance: {fileID: 6985153272768193058}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5707687281677617640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5745655034128684207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97c96211df6448c183ab68505ca77536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointerDownAction
+  onPointerDown:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5429933720787372703}
+        m_TargetAssemblyTypeName: MenuController, Assembly-CSharp
+        m_MethodName: EnterGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &8236741859315410263 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8281431650806696078, guid: 758fdbb6e668f49fc853264e4044fa0b, type: 3}
+  m_PrefabInstance: {fileID: 4224201447320869267}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button

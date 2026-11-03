@@ -1,7 +1,9 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
+/// <remarks>Written by Claude Code; conversation transcript: <c>llm/transcripts/transcript_2026-11-03_09-17_947466ec-4ff3-4e0f-ba6e-e16d37978d59.md</c>.</remarks>
 public class MenuController : MonoBehaviour
 {
     [SerializeField] private FirstPersonController player;
@@ -17,14 +19,39 @@ public class MenuController : MonoBehaviour
     [SerializeField] private GameObject highScoreField;
 
     [SerializeField] private TMP_Text leaderBoardText;
-    
+
+    [SerializeField] private Button resumeButton;
+    [SerializeField] private float resumeDelayAfterLockLoss = 1f;
+
+    // Stays false until the browser grants the lock after Start or Resume.
+    private bool lockAcquired;
+    private float resumeEnableTime;
+
     private void Start() => EnterMainMenu();
 
     private void Update()
     {
-        if (GameMaster.Instance.MenuOpen) return;
+        if (GameMaster.Instance.MenuOpen)
+        {
+            if (!resumeButton.interactable && Time.unscaledTime >= resumeEnableTime) resumeButton.interactable = true;
+            return;
+        }
+
+        if (CursorLock.IsLocked) lockAcquired = true;
+        else if (lockAcquired)
+        {
+            OpenPauseAfterLockLoss();
+            return;
+        }
 
         if (Keyboard.current == null || Keyboard.current.escapeKey.wasPressedThisFrame) OpenPause();
+    }
+
+    private void OpenPauseAfterLockLoss()
+    {
+        OpenPause();
+        resumeButton.interactable = false;
+        resumeEnableTime = Time.unscaledTime + resumeDelayAfterLockLoss;
     }
 
     private void SetGameRunning(bool running)
@@ -32,8 +59,8 @@ public class MenuController : MonoBehaviour
         GameMaster.Instance.MenuOpen = !running;
         Time.timeScale = running ? 1f : 0f;
         
-        if (running) FirstPersonController.CaptureCursor();
-        else FirstPersonController.ReleaseCursor();
+        if (running) CursorLock.Capture();
+        else CursorLock.Release();
     }
 
     private void HideAll()
@@ -55,6 +82,7 @@ public class MenuController : MonoBehaviour
 
     public void EnterGame()
     {
+        lockAcquired = false;
         HideAll();
         SetGameRunning(true);
     }

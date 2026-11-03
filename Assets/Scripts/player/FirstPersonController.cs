@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <remarks>Written by Claude Code; conversation transcript: <c>llm/transcripts/transcript_2026-11-03_09-17_947466ec-4ff3-4e0f-ba6e-e16d37978d59.md</c>.</remarks>
 [RequireComponent(typeof(CharacterController))]
 public class FirstPersonController : MonoBehaviour
 {
@@ -58,27 +59,15 @@ public class FirstPersonController : MonoBehaviour
         enemy = FindAnyObjectByType<GunshipController>();
     }
 
-    public static void CaptureCursor()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
-    public static void ReleaseCursor()
-    {
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-    }
-
     private void OnEnable()
     {
         if (lockCursor && !GameMaster.Instance.MenuOpen)
         {
-            CaptureCursor();
+            CursorLock.Capture();
         }
     }
 
-    private void OnDisable() => ReleaseCursor();
+    private void OnDisable() => CursorLock.Release();
 
     private void Update()
     {
@@ -92,7 +81,7 @@ public class FirstPersonController : MonoBehaviour
 
     private void HandleLook()
     {
-        if (Cursor.lockState != CursorLockMode.Locked && lockCursor) return;
+        if (!CursorLock.IsLocked && lockCursor) return;
 
         Vector2 look = lookAction.ReadValue<Vector2>();
         float yawDelta = look.x * mouseSensitivity;

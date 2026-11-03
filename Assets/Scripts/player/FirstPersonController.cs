@@ -20,11 +20,12 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private float gravity = -20f;
     
     [Header("Laser-Guided Missile")]
-    [SerializeField] private float laserRange = 50f;
     [SerializeField] private LayerMask laserLayerHits;
 
     [SerializeField] private GameObject missile;
     [SerializeField] private float missileOffset = 1f;
+    
+    [SerializeField] private GunshipController enemy;
 
     private CharacterController controller;
     private InputAction moveAction;
@@ -53,6 +54,8 @@ public class FirstPersonController : MonoBehaviour
         lookAction = asset.FindAction("Player/Look", throwIfNotFound: true);
         jumpAction = asset.FindAction("Player/Jump", throwIfNotFound: true);
         attackAction = asset.FindAction("Player/Attack", throwIfNotFound: true);
+
+        enemy = FindAnyObjectByType<GunshipController>();
     }
 
     public static void CaptureCursor()
@@ -128,7 +131,10 @@ public class FirstPersonController : MonoBehaviour
     private void HandleLaser()
     {
         var ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        laserPoint = Physics.Raycast(ray, out RaycastHit hit, laserRange, laserLayerHits.value, QueryTriggerInteraction.Ignore) ? hit.point : ray.GetPoint(laserRange);
+
+        var length = (camera.transform.position - enemy.transform.position).magnitude;
+        
+        laserPoint = Physics.Raycast(ray, out RaycastHit hit, length, laserLayerHits.value, QueryTriggerInteraction.Ignore) ? hit.point : ray.GetPoint(length);
     }
 
     public Vector3 GetLaserPoint()

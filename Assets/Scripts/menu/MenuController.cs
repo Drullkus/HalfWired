@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MenuController : MonoBehaviour
 {
@@ -16,10 +17,27 @@ public class MenuController : MonoBehaviour
     [SerializeField] private GameObject highScoreField;
 
     [SerializeField] private TMP_Text leaderBoardText;
+    
+    private void Start() => EnterMainMenu();
+
+    private void Update()
+    {
+        if (GameMaster.Instance.MenuOpen) return;
+
+        if (Keyboard.current == null || Keyboard.current.escapeKey.wasPressedThisFrame) OpenPause();
+    }
+
+    private void SetGameRunning(bool running)
+    {
+        GameMaster.Instance.MenuOpen = !running;
+        Time.timeScale = running ? 1f : 0f;
+        
+        if (running) FirstPersonController.CaptureCursor();
+        else FirstPersonController.ReleaseCursor();
+    }
 
     private void HideAll()
     {
-        GameMaster.Instance.MenuOpen = true;
         mainMenu.SetActive(false);
         options.SetActive(false);
         credits.SetActive(false);
@@ -28,11 +46,17 @@ public class MenuController : MonoBehaviour
         pause.SetActive(false);
     }
 
+    private void ShowMenu(GameObject menu)
+    {
+        HideAll();
+        menu.SetActive(true);
+        SetGameRunning(false);
+    }
+
     public void EnterGame()
     {
         HideAll();
-        Debug.Log("Start Game");
-        GameMaster.Instance.MenuOpen = false;
+        SetGameRunning(true);
     }
 
     public void ExitGame()
@@ -43,52 +67,33 @@ public class MenuController : MonoBehaviour
 
     public void EnterMainMenu()
     {
-        HideAll();
-        mainMenu.SetActive(true);
+        ShowMenu(mainMenu);
         hudController.Reset();
     }
 
-    public void EnterOptions()
-    {
-        HideAll();
-        options.SetActive(true);
-    }
+    public void EnterOptions() => ShowMenu(options);
 
-    public void EnterCredits()
-    {
-        HideAll();
-        credits.SetActive(true);
-    }
+    public void EnterCredits() => ShowMenu(credits);
 
     public void EnterGameOver()
     {
-        HideAll();
-
         highScoreField.SetActive(GameMaster.Instance.IsNewHighScore(hudController.hits));
-        gameOver.SetActive(true);
+        ShowMenu(gameOver);
     }
 
     public void EnterLeaderBoard()
-    {
-        HideAll();
+    {;
         leaderBoardText.text = GameMaster.Instance.GetScoresString();
-        leaderBoard.SetActive(true);
+        ShowMenu(leaderBoard);
     }
 
-    public void OpenPause()
-    {
-        HideAll();
-        pause.SetActive(true);
-    }
+    public void OpenPause() => ShowMenu(pause);
 
-    public void ClosePause()
-    {
-        HideAll();
-        pause.SetActive(false);
-    }
+    public void ClosePause() => EnterGame();
 
     public void QuitGame()
     {
+        player.ResetRun();
         EnterMainMenu();
     }
 

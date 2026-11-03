@@ -61,7 +61,7 @@ public class FirstPersonController : MonoBehaviour
         Cursor.visible = false;
     }
 
-    private static void ReleaseCursor()
+    public static void ReleaseCursor()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -80,28 +80,11 @@ public class FirstPersonController : MonoBehaviour
     private void Update()
     {
         if (GameMaster.Instance.MenuOpen) return;
-        
-        HandleCursorToggle();
+
         HandleLook();
         HandleMove();
         HandleLaser();
         HandleClick();
-    }
-
-    private void HandleCursorToggle()
-    {
-        if (!lockCursor) return;
-
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            ReleaseCursor();
-            menuController.OpenPause();
-        }
-        else if (Cursor.lockState != CursorLockMode.Locked && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            CaptureCursor();
-            menuController.ClosePause();
-        }
     }
 
     private void HandleLook()
@@ -167,16 +150,18 @@ public class FirstPersonController : MonoBehaviour
         return (laserLayerHits.value & (1 << collided.layer)) != 0;
     }
 
+    public void ResetRun()
+    {
+        FindAnyObjectByType<TowerController>().RebuildTower(0);
+        Teleport(new Vector3(0, 6, 0));
+    }
+
     public void Kill()
     {
         // TODO you lose!
         Debug.Log($"Game over, resetting {transform.name}");
+        ResetRun();
 
-        FindAnyObjectByType<TowerController>().RebuildTower(0);
-        Teleport(new Vector3(0, 6, 0));
-        
-        ReleaseCursor();
-        GameMaster.Instance.MenuOpen = true;
         menuController.EnterGameOver();
     }
 

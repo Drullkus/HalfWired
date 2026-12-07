@@ -10,6 +10,8 @@ public class MissileController : MonoBehaviour
     [SerializeField] private float lifetime = 6.5f;
     [SerializeField] private float guidanceDelay = 0.5f;
     [SerializeField] private GameObject explosionPrefab;
+    [SerializeField] private TrailRenderer trailRenderer;
+    [SerializeField] private float trailLength = 10f;
 
     private Rigidbody _rb;
     private Vector3 LaserPoint => _firstPersonController.GetLaserPoint();
@@ -51,7 +53,10 @@ public class MissileController : MonoBehaviour
             heading = Vector3.RotateTowards(heading, LaserPoint - _rb.position, GameMaster.Instance.RocketDifficulty * steerRate * Mathf.Deg2Rad * Time.fixedDeltaTime, 0f);
 
         _rb.MoveRotation(Quaternion.LookRotation(heading));
-        _rb.linearVelocity = heading * (GameMaster.Instance.RocketDifficulty * speed);
+
+        var currentSpeed = GameMaster.Instance.RocketDifficulty * speed;
+        _rb.linearVelocity = heading * currentSpeed;
+        trailRenderer.time = trailLength / currentSpeed;
     }
 
     private void OnCollisionEnter(Collision collision)

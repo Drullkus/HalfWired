@@ -43,6 +43,7 @@ public class MissileController : MonoBehaviour
     private IEnumerator ScheduleExpire(float delay)
     {
         yield return new WaitForSeconds(delay);
+        explode(transform.position);
         gameObject.SetActive(false);
     }
 
@@ -70,9 +71,10 @@ public class MissileController : MonoBehaviour
         }
 
         var contactPoint = collision.GetContact(0);
-        Instantiate(explosionPrefab, contactPoint.point, Quaternion.identity); // Boom!!
+        explode(contactPoint.point);
         
         gameObject.SetActive(false);
     }
-    
+
+    private void explode(Vector3 explodePos) => Instantiate(explosionPrefab, explodePos, Quaternion.identity);
 }

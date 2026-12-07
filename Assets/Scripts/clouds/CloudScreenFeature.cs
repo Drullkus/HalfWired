@@ -49,6 +49,8 @@ public class CloudScreenFeature : ScriptableRendererFeature
 
         [Tooltip("The noise moves the cloud edge by this many world units.")]
         [Min(0f)] public float shapeNoise = 4f;
+
+        [Min(0f)] public float depthNoise = 20f;
     }
 
     private const string ShaderName = "Hidden/CloudScreen";
@@ -145,7 +147,7 @@ public class CloudScreenFeature : ScriptableRendererFeature
             material.SetVector(ShadowColorId, ToShaderColor(settings.shadowColor));
             material.SetVector(ShapeId, new Vector4(settings.lightWrap, settings.edgePower, Mathf.Max(settings.fadeDistance, 0.001f), 0f));
             material.SetVector(NoiseParamsId, new Vector4(wind.x, wind.y, wind.z, 1f / Mathf.Max(settings.noiseSize, 0.001f)));
-            material.SetVector(NoiseStrengthId, hasNoise ? new Vector4(settings.normalNoise, settings.shapeNoise, 0f, 0f) : Vector4.zero);
+            material.SetVector(NoiseStrengthId, hasNoise ? new Vector4(settings.normalNoise, settings.shapeNoise, settings.depthNoise, 0f) : Vector4.zero);
         }
 
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)

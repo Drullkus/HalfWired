@@ -136,6 +136,7 @@ Shader "Hidden/CloudScreen"
                 float light = saturate((dot(normalWS, _MainLightPosition.xyz) + wrap) / (1.0 + wrap));
                 float3 color = lerp(_CloudShadowColor.rgb, _CloudLightColor.rgb, light);
 
+                cloudEyeDepth += max(cloudNoise.x, 0.0) * _CloudNoiseStrength.z;
                 float sceneEyeDepth = LinearEyeDepth(SampleSceneDepth(screenUV), _ZBufferParams);
                 float fade = _CloudShape.z;
 

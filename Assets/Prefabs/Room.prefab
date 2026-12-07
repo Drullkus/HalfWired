@@ -946,6 +946,8 @@ MonoBehaviour:
     value: 50
   - key: {fileID: 7575449441897491780, guid: 0856a6c7346c048df83f9703e106f944, type: 3}
     value: 10
+  - key: {fileID: 6073037401575147509, guid: b53ec830d130244de8146d2ea0780c33, type: 3}
+    value: 10
   objectCountLowerBound: 2
   objectCountUpperBound: 6
   doodadsVolume: {fileID: 6436861757553737352}

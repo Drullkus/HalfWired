@@ -31,7 +31,7 @@ Material:
   - _OCCLUSIONMAP
   - _PARALLAXMAP
   m_InvalidKeywords: []
-  m_LightmapFlags: 2
+  m_LightmapFlags: 1
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
@@ -46,7 +46,7 @@ Material:
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: 25b4eea51318c4e179c0fc47fe45850b, type: 3}
         m_Scale: {x: 0.5, y: 20}
-        m_Offset: {x: 0.25, y: 0}
+        m_Offset: {x: 0.25, y: 0.25}
     - _BumpMap:
         m_Texture: {fileID: 2800000, guid: 6374140dfd2d04e23bea18674df2bb8d, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -70,7 +70,7 @@ Material:
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 25b4eea51318c4e179c0fc47fe45850b, type: 3}
         m_Scale: {x: 0.5, y: 20}
-        m_Offset: {x: 0.25, y: 0}
+        m_Offset: {x: 0.25, y: 0.25}
     - _MetallicGlossMap:
         m_Texture: {fileID: 2800000, guid: c8cbc72c9a1ce4a5ca8eb5401a6caa91, type: 3}
         m_Scale: {x: 1, y: 1}

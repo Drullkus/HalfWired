@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -12,6 +13,8 @@ public class MissileController : MonoBehaviour
     [SerializeField] private GameObject explosionPrefab;
     [SerializeField] private TrailRenderer trailRenderer;
     [SerializeField] private float trailLength = 10f;
+    [SerializeField] private ParticleSystem smoke;
+    [SerializeField] private Transform smokeHolder;
 
     private Rigidbody _rb;
     private Vector3 LaserPoint => _firstPersonController.GetLaserPoint();
@@ -28,6 +31,7 @@ public class MissileController : MonoBehaviour
         {
             _firstPersonController = GameObject.FindWithTag("Player").GetComponent<FirstPersonController>();
         }
+        smoke.transform.SetParent(null, true);
     }
 
     private void OnEnable()
@@ -38,13 +42,15 @@ public class MissileController : MonoBehaviour
         _launchTime = Time.time;
         trailRenderer.Clear(); // remove trail from previous deactivation, or else streak going from prior deactivation pos to new activation pos
         StartCoroutine(ScheduleExpire(lifetime));
+        smoke.transform.SetPositionAndRotation(smokeHolder.position, smokeHolder.rotation);
+        smoke.Play();
     }
 
     private IEnumerator ScheduleExpire(float delay)
     {
         yield return new WaitForSeconds(delay);
         explode(transform.position);
-        gameObject.SetActive(false);
+        Deactivate();
     }
 
     private void FixedUpdate()
@@ -61,6 +67,11 @@ public class MissileController : MonoBehaviour
         trailRenderer.time = trailLength / currentSpeed;
     }
 
+    private void LateUpdate()
+    {
+        smoke.transform.SetPositionAndRotation(smokeHolder.position, smokeHolder.rotation);
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         if (!_firstPersonController.CanHit(collision.gameObject)) return;
@@ -72,9 +83,15 @@ public class MissileController : MonoBehaviour
 
         var contactPoint = collision.GetContact(0);
         explode(contactPoint.point);
-        
-        gameObject.SetActive(false);
+
+        Deactivate();
     }
 
     private void explode(Vector3 explodePos) => Instantiate(explosionPrefab, explodePos, Quaternion.identity);
+    
+    private void Deactivate()
+    {
+        smoke.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        gameObject.SetActive(false);
+    }
 }

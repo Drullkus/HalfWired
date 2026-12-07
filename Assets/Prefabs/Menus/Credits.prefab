@@ -92,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -131,7 +131,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: -7.335449}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -226,7 +226,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &3905558595471129048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,7 +278,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -108}
+  m_AnchoredPosition: {x: 0, y: -92}
   m_SizeDelta: {x: 500, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5475122249329405281
@@ -336,8 +336,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -446,7 +446,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\"GUI - Basic Button Pack\" by LAYERLAB on Unity Asset Store\n\"City Street Skyboxes Vol. 1\" by MoodWare on Unity Asset Store \n\"Lowpoly Attack Helicopter\" by Cheese Animal Productions on Unity Asset Store \n\"Cruise Missile PBR (Unity 6)\" by Sayantan Biswas on Unity Asset Store\n\"TV LED 30in\" by Dresd3D on Unity Asset Store\n\"HQ Explosions Pack FREE\" by SparkFlow on Unity Asset Store\n\"Free Quick Effects Vol. 1\" by Gabriel Aguiar Prod on Unity Asset Store\n\"True Clouds/Fog (Mobile & PC)\" by marserMD on Unity Asset Store\n\"Wood Floor 070\" by Lennart Demes on ambientCG.com\n\"Plaster 001\" by Lennart Demes on ambientCG.com\n\"Chipboard 004\" by Lennart Demes on ambientCG.com\n\"Facade 020 B\" by Lennart Demes on ambientCG.com\n"
+  m_text: "\"GUI - Basic Button Pack\" by LAYERLAB on Unity Asset Store\n\"City Street Skyboxes Vol. 1\" by MoodWare on Unity Asset Store \n\"Lowpoly Attack Helicopter\" by Cheese Animal Productions on Unity Asset Store \n\"Cruise Missile PBR (Unity 6)\" by Sayantan Biswas on Unity Asset Store\n\"TV LED 30in\" by Dresd3D on Unity Asset Store\n\"HQ Explosions Pack FREE\" by SparkFlow on Unity Asset Store\n\"Free Quick Effects Vol. 1\" by Gabriel Aguiar Prod on Unity Asset Store\n\"True Clouds/Fog (Mobile & PC)\" by marserMD on Unity Asset Store\n\"Wood Floor 070\" by Lennart Demes on ambientCG.com\n\"Plaster 001\" by Lennart Demes on ambientCG.com\n\"Chipboard 004\" by Lennart Demes on ambientCG.com\n\"Facade 020 B\" by Lennart Demes on ambientCG.com\n\"Explosion Outdoors (Medium)\" by EvanBoyerman on freesound.org\n\"05433 stinger rocket deploy.wav\" by Robinhood76 on freesound.org "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

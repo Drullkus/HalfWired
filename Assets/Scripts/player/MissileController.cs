@@ -9,6 +9,7 @@ public class MissileController : MonoBehaviour
     [SerializeField] private float speed = 20;
     [SerializeField] private float lifetime = 6.5f;
     [SerializeField] private float guidanceDelay = 0.5f;
+    [SerializeField] private GameObject explosionPrefab;
 
     private Rigidbody _rb;
     private Vector3 LaserPoint => _firstPersonController.GetLaserPoint();
@@ -60,8 +61,10 @@ public class MissileController : MonoBehaviour
         if (gameObject.activeInHierarchy && collision.gameObject.CompareTag("Enemy"))
         {
             FindAnyObjectByType<HudController>().AddHit();
-            // TODO boom
         }
+
+        var contactPoint = collision.GetContact(0);
+        Instantiate(explosionPrefab, contactPoint.point, Quaternion.identity); // Boom!!
         
         gameObject.SetActive(false);
     }

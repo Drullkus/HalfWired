@@ -36,6 +36,7 @@ public class MissileController : MonoBehaviour
         _rb.angularVelocity = Vector3.zero;
 
         _launchTime = Time.time;
+        trailRenderer.Clear(); // remove trail from previous deactivation, or else streak going from prior deactivation pos to new activation pos
         StartCoroutine(ScheduleExpire(lifetime));
     }
 

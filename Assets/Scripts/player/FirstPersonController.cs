@@ -135,9 +135,9 @@ public class FirstPersonController : MonoBehaviour
     {
         if (missile.activeInHierarchy || !attackAction.WasPressedThisFrame()) return;
         
-        missile.SetActive(true);
         missile.transform.position = transform.position + transform.forward * missileOffset;
         missile.transform.rotation = transform.rotation;
+        missile.SetActive(true);
     }
 
     public bool CanHit(GameObject collided)

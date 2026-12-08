@@ -11,10 +11,17 @@ public class MissileController : MonoBehaviour
     [SerializeField] private float lifetime = 6.5f;
     [SerializeField] private float guidanceDelay = 0.5f;
     [SerializeField] private GameObject explosionPrefab;
+    
+    [Header("Trail")]
     [SerializeField] private TrailRenderer trailRenderer;
     [SerializeField] private float trailLength = 10f;
     [SerializeField] private ParticleSystem smoke;
     [SerializeField] private Transform smokeHolder;
+    
+    [Header("Sounds")]
+    [SerializeField] private AudioSource soundSource;
+    [SerializeField] private AudioClip launchSound;
+    [SerializeField] private AudioClip explosionSound;
 
     private Rigidbody _rb;
     private Vector3 LaserPoint => _firstPersonController.GetLaserPoint();
@@ -32,6 +39,7 @@ public class MissileController : MonoBehaviour
             _firstPersonController = GameObject.FindWithTag("Player").GetComponent<FirstPersonController>();
         }
         smoke.transform.SetParent(null, true);
+        soundSource.transform.SetParent(null, true);
     }
 
     private void OnEnable()
@@ -42,8 +50,12 @@ public class MissileController : MonoBehaviour
         _launchTime = Time.time;
         trailRenderer.Clear(); // remove trail from previous deactivation, or else streak going from prior deactivation pos to new activation pos
         StartCoroutine(ScheduleExpire(lifetime));
+
         smoke.transform.SetPositionAndRotation(smokeHolder.position, smokeHolder.rotation);
+        soundSource.transform.SetPositionAndRotation(smokeHolder.position, smokeHolder.rotation);
+
         smoke.Play();
+        soundSource.PlayOneShot(launchSound);
     }
 
     private IEnumerator ScheduleExpire(float delay)
@@ -70,6 +82,7 @@ public class MissileController : MonoBehaviour
     private void LateUpdate()
     {
         smoke.transform.SetPositionAndRotation(smokeHolder.position, smokeHolder.rotation);
+        soundSource.transform.SetPositionAndRotation(smokeHolder.position, smokeHolder.rotation);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -92,6 +105,7 @@ public class MissileController : MonoBehaviour
     private void Deactivate()
     {
         smoke.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        soundSource.PlayOneShot(explosionSound);
         gameObject.SetActive(false);
     }
 }

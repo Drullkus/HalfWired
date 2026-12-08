@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class FirstPersonController : MonoBehaviour
 {
     [SerializeField] private InputActionAsset inputActions;
+    private InputActionMap playerActionMap;
 
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private Camera camera;
@@ -57,6 +58,8 @@ public class FirstPersonController : MonoBehaviour
         attackAction = asset.FindAction("Player/Attack", throwIfNotFound: true);
 
         enemy = FindAnyObjectByType<GunshipController>();
+        
+        playerActionMap = asset.FindActionMap("Player", throwIfNotFound: true);
     }
 
     private void OnEnable()
@@ -68,6 +71,12 @@ public class FirstPersonController : MonoBehaviour
     }
 
     private void OnDisable() => CursorLock.Release();
+
+    public void SetInputEnabled(bool enabled)
+    {
+        if (enabled) playerActionMap.Enable();
+        else playerActionMap.Disable();
+    }
 
     private void Update()
     {

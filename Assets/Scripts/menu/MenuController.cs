@@ -61,6 +61,8 @@ public class MenuController : MonoBehaviour
         
         if (running) CursorLock.Capture();
         else CursorLock.Release();
+
+        player.SetInputEnabled(running);
     }
 
     private void HideAll()
